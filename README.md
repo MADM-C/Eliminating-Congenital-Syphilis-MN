@@ -1,6 +1,6 @@
 # Minnesota congenital syphilis model
 
-This is the authoritative code repository for the Minnesota congenital syphilis
+This is the code repository for the Minnesota congenital syphilis
 manuscript. It contains the model, analysis settings, fitted parameters, public
 aggregate inputs, and code to generate the figures and supporting results.
 The analysis uses 2,000 simulations, historical years 2018–2025, and projections
