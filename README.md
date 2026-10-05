@@ -48,12 +48,11 @@ and the report from the local simulation cache.
 | `analysis_settings.R` | Years, simulation counts, seeds, scenarios, and national trend convention |
 | `analysis_code/` | All model functions and scripts that run the analysis |
 | `data/` | Fitted distributions and public aggregate inputs |
-| `results/` | Generated figures, tables, HTML report, and check summary |
+| `results/` | Generated figures, tables, and HTML report |
 
 The four numbered scripts in `analysis_code/` run scenarios, find elimination
 thresholds, create figures, and write the report. The other scripts load inputs,
-project maternal syphilis, simulate CS, summarize results, and check model
-consistency and data safety.
+project maternal syphilis, simulate CS, and summarize results.
 
 Adjust settings in `analysis_settings.R`. Cached draws are checked against the
 simulation settings and inputs before reuse. The national trend setting is
@@ -223,20 +222,6 @@ for 2021, while the analysis input contains 15. The reason for this one-case
 difference has not been established; both counts fall inside the 2021 model
 interval of 8–24. Inputs use the fixed counts recorded in the CSV.
 [MDH dashboard](https://www.health.state.mn.us/diseases/stds/stats/index.html).
-
-## Checks and data handling
-
-The workflow checks nonnegative integer cases, stage totals, consistent historical
-simulations, and explicit labeling of artificial national values. The summary is
-in `results/checks.txt`.
-
-`analysis_code/check_repository.R` audits shareable files for credentials, private
-paths, identifying data columns, and unexpected data files. Inputs contain fitted
-distributions and public aggregates; individual records and confidential fitting
-data are excluded. Diagnosis timing is a fitted density grid. Raw downloads,
-source workbooks, workspace histories, and simulation caches are excluded from
-Git. The installed analysis runs without
-internet access or API credentials.
 
 ## Attribution and license
 
