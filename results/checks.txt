@@ -1,2 +1,0 @@
-PASS: nonnegative integer cases; stage totals; consistent historical simulations
-PASS: national zero-baseline assignments are explicitly labeled

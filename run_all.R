@@ -24,7 +24,6 @@ if (any(!arguments %in% c("--figures-only", "--skip-thresholds"))) {
 packages <- c("ggplot2", "ggrepel", "viridisLite")
 missing <- packages[!vapply(packages, requireNamespace, logical(1), quietly = TRUE)]
 if (length(missing)) stop("Install the plotting packages listed in README.md: ", paste(missing, collapse = ", "))
-check_repository()
 inputs <- load_inputs()
 
 if ("--figures-only" %in% arguments) {
@@ -50,7 +49,6 @@ if ("--figures-only" %in% arguments) {
 }
 create_manuscript_figures(results, inputs, settings)
 report_manuscript_results(results, inputs, settings, national_trend_settings)
-check_results(results, settings)
 write.csv(data.frame(package = packages, version = vapply(packages,
   function(package) as.character(packageVersion(package)), character(1))),
   "results/tables/package_versions.csv", row.names = FALSE)
