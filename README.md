@@ -217,11 +217,6 @@ scope from the female 15–44 analysis. [CDC source](https://www.cdc.gov/sti-sta
 
 Minnesota reported 30 CS cases in 2025.
 [MDH source](https://www.health.state.mn.us/diseases/stds/stats/2025/index.html).
-The preliminary MDH dashboard checked on October 5, 2026 lists 14 CS diagnoses
-for 2021, while the analysis input contains 15. The reason for this one-case
-difference has not been established; both counts fall inside the 2021 model
-interval of 8–24. Inputs use the fixed counts recorded in the CSV.
-[MDH dashboard](https://www.health.state.mn.us/diseases/stds/stats/index.html).
 
 ## Attribution and license
 
