@@ -1,0 +1,11 @@
+"scenario","year","nonzero_simulations","lower_95","median_percent_from_udls","upper_95"
+"historic_increase_20",2030,2000,74.6248303934871,86.5384615384615,95.4545454545455
+"historic_flat",2030,2000,69.5652173913043,87.0967741935484,100
+"historic_decrease_20",2030,2000,58.3333333333333,87.5,100
+"historic_decrease_39",2030,1857,0,100,100
+"historic_decrease_55",2030,944,0,100,100
+"improved_increase_20",2030,2000,26.6666666666667,53.5714285714286,80
+"improved_flat",2030,1995,11.1111111111111,50,100
+"improved_decrease_20",2030,1825,0,50,100
+"improved_decrease_40",2030,984,0,50,100
+"improved_decrease_55",2030,328,0,100,100

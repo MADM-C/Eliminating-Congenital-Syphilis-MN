@@ -1,0 +1,23 @@
+# Local simulations and machine-specific runtime information can be regenerated.
+/results/simulation_draws.rds
+/results/session_info.txt
+
+# Personal settings, secrets, workspace state, and temporary files.
+.DS_Store
+.Rproj.user/
+.Rhistory
+.Rapp.history
+.RData
+.RDataTmp
+.Renviron
+.Ruserdata
+*.pem
+*.key
+credentials/
+data/private/
+renv/library/
+renv/staging/
+renv/lock/
+renv/local/
+renv/cache/
+*.tmp

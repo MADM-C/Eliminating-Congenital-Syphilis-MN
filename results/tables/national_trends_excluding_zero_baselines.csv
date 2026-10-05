@@ -1,0 +1,4 @@
+"stage","states_included","q1_percent_change","median_percent_change","q3_percent_change","zero_baseline_policy","artificial_states","artificial_percent_change","excluded_states"
+"early",50,111.985093184591,170.431957488895,323.502485538637,"excluded","",NA,""
+"udls",48,250.386949701597,368.746898292934,639.625103321735,"excluded","",NA,"Vermont; Wyoming"
+"overall",50,170.398545500179,249.241066845708,371.654378850686,"excluded","",NA,""

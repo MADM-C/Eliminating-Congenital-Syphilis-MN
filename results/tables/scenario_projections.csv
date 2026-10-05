@@ -1,0 +1,131 @@
+"scenario","treatment","annual_change","display_label","year","median_cases","lower_95","upper_95","probability_zero","probability_at_most_two","median_early_cases","median_udls_cases","early_rate","udls_rate"
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2026,29,18,42,0,0,4,25,21.4844829901345,24.8545979689791
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2027,35,23,49,0,0,5,30,25.7813795881614,29.825517562775
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2028,42,28,58,0,0,5,37,30.9376555057937,35.7906210753299
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2029,50,36,68,0,0,7,44,37.1251866069524,42.9487452903959
+"historic_increase_20","Historic Treatment",0.2,"+20% Annual",2030,60,44,81,0,0,8,52,44.5502239283429,51.5384943484751
+"historic_flat","Historic Treatment",0,"0% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"historic_flat","Historic Treatment",0,"0% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"historic_flat","Historic Treatment",0,"0% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"historic_flat","Historic Treatment",0,"0% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"historic_flat","Historic Treatment",0,"0% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"historic_flat","Historic Treatment",0,"0% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"historic_flat","Historic Treatment",0,"0% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"historic_flat","Historic Treatment",0,"0% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"historic_flat","Historic Treatment",0,"0% Annual",2026,25,16,36,0,0,3,22,17.9037358251121,20.7121649741493
+"historic_flat","Historic Treatment",0,"0% Annual",2027,25,15,37,0,0,3,21,17.9037358251121,20.7121649741493
+"historic_flat","Historic Treatment",0,"0% Annual",2028,25,15,36,0,0,3,22,17.9037358251121,20.7121649741493
+"historic_flat","Historic Treatment",0,"0% Annual",2029,25,16,37,0,0,3,22,17.9037358251121,20.7121649741493
+"historic_flat","Historic Treatment",0,"0% Annual",2030,25,15,37,0,0,3,22,17.9037358251121,20.7121649741493
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2026,21,12,31,0,0,3,18,14.3229886600897,16.5697319793194
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2027,17,9,26,0,0,2,15,11.4583909280717,13.2557855834555
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2028,14,7,22.0249999999999,0,0,2,12,9.16671274245739,10.6046284667644
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2029,11,5,18,0,0.0025,1,10,7.33337019396591,8.48370277341155
+"historic_decrease_20","Historic Treatment",-0.2,"-20% Annual",2030,9,4,15.0249999999999,0,0.006,1,8,5.86669615517273,6.78696221872924
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2026,17,10,27,0,0,2,15,10.9212788533184,12.6344206342311
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2027,10,5,18,0,0.0015,1,9,6.66198010052421,7.70699658688095
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2028,6,2,12,0.0015,0.037,1,6,4.06380786131977,4.70126791799738
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2029,4,1,8,0.0175,0.2135,0,3,2.47892279540506,2.8677734299784
+"historic_decrease_39","Historic Treatment",-0.39,"-40% Annual",2030,2,0,6,0.0715,0.5435,0,2,1.51214290519709,1.74934179228683
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2026,14,7,23,0,0,2,12,8.05668112130044,9.32047423836718
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2027,6,2,12,0.001,0.0435,1,5,3.6255065045852,4.19421340726523
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2028,3,0,7,0.0415,0.4075,0,2,1.63147792706334,1.88739603326935
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2029,1,0,4,0.244,0.8465,0,1,0.734165067178502,0.849328214971209
+"historic_decrease_55","Historic Treatment",-0.55,"-55% Annual",2030,0,0,2,0.528,0.978,0,0,0.330374280230326,0.382197696737044
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2026,12,5,22,0,0.001,4,8,21.4844829901345,24.8545979689791
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2027,10,3,21,5e-04,0.0145,5,5,25.7813795881614,29.825517562775
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2028,12,4,24,0.001,0.0055,5,6,30.9376555057937,35.7906210753299
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2029,14,5,28,0,0.0025,7,7,37.1251866069524,42.9487452903959
+"improved_increase_20","95% UDLS Treatment",0.2,"+20% Annual",2030,17,7,33,0,0,8,9,44.5502239283429,51.5384943484751
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2026,11,5,20,0,0.002,3,7,17.9037358251121,20.7121649741493
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2027,7,2,16,0.0025,0.0385,3,4,17.9037358251121,20.7121649741493
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2028,7,2,16,0.003,0.0595,3,4,17.9037358251121,20.7121649741493
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2029,7,2,16,0.0025,0.0435,3,4,17.9037358251121,20.7121649741493
+"improved_flat","95% UDLS Treatment",0,"0% Annual",2030,7,2,16,0.0025,0.0425,3,4,17.9037358251121,20.7121649741493
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2026,10,4,18,0,0.0045,3,7,14.3229886600897,16.5697319793194
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2027,5,1,11,0.013,0.1655,2,2,11.4583909280717,13.2557855834555
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2028,4,0,10,0.029,0.262,2,2,9.16671274245739,10.6046284667644
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2029,3,0,8,0.0665,0.3925,1,1,7.33337019396591,8.48370277341155
+"improved_decrease_20","95% UDLS Treatment",-0.2,"-20% Annual",2030,2,0,7,0.0875,0.521,1,1,5.86669615517273,6.78696221872924
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2026,9,3,16,0,0.007,2,6,10.7422414950673,12.4272989844896
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2027,3,0,8,0.058,0.417,1,2,6.44534489704035,7.45637939069374
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2028,2,0,5,0.15,0.6915,1,1,3.86720693822421,4.47382763441624
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2029,1,0,4,0.3405,0.8795,0,0,2.32032416293453,2.68429658064975
+"improved_decrease_40","95% UDLS Treatment",-0.4,"-40% Annual",2030,0,0,3,0.508,0.965,0,0,1.39219449776072,1.61057794838985
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2018,7,2,12,5e-04,0.0365,1,6,7.92823811896888,7.64508675757713
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2019,11,5,18,0,0.0025,2,8,15.2049143784991,9.01031963170318
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2020,11,4,18,0,0.0015,3,8,14.5325547858684,7.82522180777529
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2021,15,8,24,0,0,3,12,20.7806346552943,13.2407583644353
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2022,22,13,33,0,0,4,18,27.1813738948987,18.9445939267476
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2023,29,19,42,0,0,4,25,21.1822995977181,26.6369690220232
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2024,32,21,45,0,0,4,28,20.923050845662,27.8091182125888
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2025,27,17,39,0,0,3,23,17.9037358251121,20.7121649741493
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2026,8,3,15,5e-04,0.0165,2,6,8.05668112130044,9.32047423836718
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2027,2,0,6,0.1565,0.666,1,1,3.6255065045852,4.19421340726523
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2028,1,0,3,0.383,0.9275,0,0,1.63147792706334,1.88739603326935
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2029,0,0,2,0.6745,0.9895,0,0,0.734165067178502,0.849328214971209
+"improved_decrease_55","95% UDLS Treatment",-0.55,"-55% Annual",2030,0,0,1,0.836,0.9995,0,0,0.330374280230326,0.382197696737044

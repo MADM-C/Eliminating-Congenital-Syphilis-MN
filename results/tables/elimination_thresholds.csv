@@ -1,0 +1,9 @@
+"risk","treatment","target","annual_decline_percent","year","median_cases","lower_95","upper_95","probability_zero","probability_at_most_two","median_early_cases","median_udls_cases","early_rate","udls_rate"
+"main","Historic Treatment","at_most_two_cases",39,2030,2,0,6,0.0715,0.5435,0,2,1.51214290519709,1.74934179228683
+"main","Historic Treatment","zero_cases",55,2030,0,0,2,0.528,0.978,0,0,0.330374280230326,0.382197696737044
+"main","95% UDLS Treatment","at_most_two_cases",20,2030,2,0,7,0.0875,0.521,1,1,5.86669615517273,6.78696221872924
+"main","95% UDLS Treatment","zero_cases",40,2030,0,0,3,0.508,0.965,0,0,1.39219449776072,1.61057794838985
+"fixed_3_5_percent","Historic Treatment","at_most_two_cases",38,2030,2,0,6,0.067,0.53,0,2,1.64022002048398,1.89750943546186
+"fixed_3_5_percent","Historic Treatment","zero_cases",54,2030,0,0,3,0.505,0.965,0,0,0.36875067120579,0.426593913747875
+"fixed_3_5_percent","95% UDLS Treatment","at_most_two_cases",14,2030,2,0,6,0.077,0.514,1,1,8.42240104810576,9.74356199682823
+"fixed_3_5_percent","95% UDLS Treatment","zero_cases",36,2030,0,0,3,0.5185,0.9735,0,0,1.922398996127,2.2239517798332
