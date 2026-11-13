@@ -207,17 +207,6 @@ For late latent/unknown duration syphilis, Vermont and Wyoming are ranked above
 the other states because their 2018 rates were zero and their 2023 rates were
 positive. Their percentage changes are undefined.
 
-## Public surveillance context
-
-CDC's provisional 2024 report gives national total-syphilis rates that round to
-40 in 2020 and 56 in 2024 per 100,000 population, and CS rates that round to
-60 and 110 per 100,000 live births. These are the rounded figures reported in
-the manuscript. CDC's total-syphilis category includes CS and has a different
-population scope from the female 15–44 analysis. [CDC source](https://www.cdc.gov/sti-statistics/annual/).
-
-Minnesota reported 30 CS cases in 2025.
-[MDH source](https://www.health.state.mn.us/diseases/stds/stats/2025/index.html).
-
 ## Attribution and license
 
 The model was developed by the Midwest Analytics and Disease Modeling Center
