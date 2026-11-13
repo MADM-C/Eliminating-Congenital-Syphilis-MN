@@ -57,9 +57,12 @@ Minnesota females ages 15–44 from ACS table B01001 (Sex by Age) for the five-y
 period ending in that year. We kept these denominators to preserve the historical
 rates used in the original model fit.
 
-For 2024 and 2025, we used the Census Bureau's Vintage 2025 population estimates.
-They give a July 1 estimate for each year, so we could pair the annual case counts
-with a population estimate for that same year.
+The ACS five-year estimates ending in 2024 were available, but the
+[five-year estimates ending in 2025](https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html)
+had not been released when we updated the analysis. We used the Census Bureau's
+Vintage 2025 population estimates for both 2024 and 2025. This let us use the
+same source for both years and pair each year's case counts with its July 1
+population estimate.
 
 For 2026–2030, we used the Census Bureau's July 1, 2025 population estimate of
 1,139,427 Minnesota females ages 15–44 as the starting point. For each future
