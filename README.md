@@ -80,14 +80,50 @@ and [Minnesota population projections](https://mn.gov/admin/demography/data-by-t
 3. For each simulation, randomly draw uncertain pregnancy, treatment, testing,
    and outcome probabilities from fitted beta and Dirichlet distributions.
    Hold that simulation's probabilities fixed across years.
+
+   The table shows posterior medians and 95% credible intervals for each
+   probability. For the Dirichlet distributions, the intervals describe each
+   outcome separately. The outcomes are drawn together, so their probabilities
+   sum to 100% in each simulation.
+
+   | Model input | Distribution | Early syphilis | Late latent/unknown duration syphilis |
+   |---|---|---:|---:|
+   | Pregnancy among females with syphilis | Beta | 14% (13%–16%) | 14% (13%–16%) |
+   | Adequate treatment during pregnancy | Beta | 95% (90%–98%) | 39% (33%–45%) |
+   | CS after adequate treatment | Beta | 7% (2%–16%) | 7% (2%–16%) |
+   | Timely testing among inadequately treated pregnancies | Beta | 51% (38%–64%) | 51% (38%–64%) |
+   | After inadequate treatment: live birth without CS signs | Dirichlet | 85% (66%–96%) | 87% (74%–96%) |
+   | After inadequate treatment: live birth with CS signs | Dirichlet | 8% (1%–24%) | 4% (0.5%–14%) |
+   | After inadequate treatment: stillbirth category | Dirichlet | 6% (0.5%–21%) | 8% (2%–20%) |
+
+   The California data group stillbirths and neonatal deaths in the stillbirth
+   category. The model uses a single timely-testing probability for both stages
+   in each simulation.
+
 4. In each year, randomly draw event counts using those probabilities: pregnancies,
-   adequate treatment, timely testing, and CS outcomes. Binomial and multinomial
-   draws represent variation in the realized counts. All births after inadequate
-   treatment count as CS, including births without signs and stillbirths.
-5. Use fitted diagnosis timing and uniform calendar diagnosis dates to carry
-   eligible births into the next year, assuming delivery at pregnancy day 300.
-   Births after untimely diagnoses in inadequately treated pregnancies remain
-   in the current year.
+   adequate treatment, timely testing among inadequately treated pregnancies,
+   and CS outcomes. Binomial and multinomial draws represent variation in the
+   realized counts. All births after inadequate treatment count as CS, including
+   births without signs and stillbirths.
+5. Assign each CS case to a calendar year. For this step, the model treats CS
+   cases after adequate treatment as if testing had been timely, without a
+   separate timely-testing draw. Among inadequately treated pregnancies, only
+   those drawn as timely can carry over to the next year. Those drawn as
+   untimely count in the diagnosis year. The model draws timely status before
+   assigning dates and uses no pregnancy day cutoff for that status.
+
+   For cases that can carry over, the model draws a calendar day of diagnosis
+   uniformly from days 1–365 and a pregnancy day at diagnosis from the fitted
+   California distribution for the stage. The median pregnancy day at diagnosis
+   is 179 for early syphilis (central 95% range, 16–290 days) and 132 for late
+   latent/unknown duration syphilis (24–286 days). These ranges describe variation
+   in diagnosis timing across cases.
+
+   The model assumes delivery at pregnancy day 300. It adds the days remaining
+   until day 300 to the calendar day of diagnosis. If the result exceeds 365,
+   the case counts in the following year; otherwise it counts in the diagnosis
+   year.
+
 6. Summarize total and stage-specific CS counts with medians, empirical 95%
    intervals, and probabilities of zero or at most two cases.
 
@@ -153,8 +189,8 @@ relationship between those descriptions and the computed results:
 - Under the fixed 3.5% risk sensitivity, the improved-treatment zero-case
   threshold is 36%, compared with 35% in the manuscript. At 35%, P(CS = 0) is
   49.4% and the median is one; at 36%, it is 51.9% and the median is zero.
-- The parameter table uses analytic quantiles of the fitted beta distributions;
-  manuscript summaries use rounded medians and intervals from parameter draws.
+- The input summaries above use quantiles of the fitted distributions; the
+  manuscript uses rounded medians and intervals from parameter draws.
 
 | Treated-pregnancy CS risk | Treatment | Zero cases | At most two cases |
 |---|---|---:|---:|
@@ -163,10 +199,6 @@ relationship between those descriptions and the computed results:
 | Fixed at 3.5% | Historical | 54% | 38% |
 | Fixed at 3.5% | Late latent/unknown duration treatment at 95% | 36% | 14% |
 
-Rounded summaries of the beta distributions are pregnancy 14% (95% interval
-13%–16%), adequate treatment for early syphilis 95% (90%–98%), adequate treatment
-for late latent/unknown duration syphilis 39% (33%–45%), and CS after adequate
-treatment 7% (2%–16%).
 Seven of eight observed annual CS counts fall inside the model's 95% intervals.
 The exception is 2019: 21 observed cases versus an interval of 5–18. Under
 historical treatment, late latent/unknown duration syphilis accounts for a
