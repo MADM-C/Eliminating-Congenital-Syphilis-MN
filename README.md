@@ -164,8 +164,6 @@ relationship between those descriptions and the computed results:
   improved-treatment counterpart uses exactly 40%. Figure 2 averages the
   underlying rates before rounding its shared annotation for each bar pair.
 - The 2025 baseline rates round to 18 and 21 per 100,000.
-  Some results-section sentences call these 2024 rates; the 2024 inputs give
-  approximately 21 and 28.
 - Improved treatment sets adequate treatment for late latent/unknown duration
   syphilis at 95%; early treatment follows its fitted beta distribution centered
   near 95%.
@@ -173,8 +171,6 @@ relationship between those descriptions and the computed results:
 - Under the fixed 3.5% risk sensitivity, the improved-treatment zero-case
   threshold is 36%, compared with 35% in the manuscript. At 35%, P(CS = 0) is
   49.4% and the median is one; at 36%, it is 51.9% and the median is zero.
-- The input summaries above use quantiles of the fitted distributions; the
-  manuscript uses rounded medians and intervals from parameter draws.
 
 | Treated-pregnancy CS risk | Treatment | Zero cases | At most two cases |
 |---|---|---:|---:|
