@@ -21,7 +21,7 @@ We used R 4.3.1 for this analysis. See [`run_all.R`](run_all.R).
 | Location | Purpose |
 |---|---|
 | `run_all.R` | Run the analysis |
-| `analysis_settings.R` | Years, simulation counts, seeds, scenarios, and national trend convention |
+| `analysis_settings.R` | Years, simulation counts, scenarios, and national trend convention |
 | `renv.lock` | Package versions, including `ggplot2`, `ggrepel`, and `viridisLite` for figures |
 | `analysis_code/` | All model functions and scripts that run the analysis |
 | `data/` | Fitted distributions and public aggregate inputs |
@@ -97,8 +97,8 @@ and [Minnesota population projections](https://mn.gov/admin/demography/data-by-t
    | After inadequate treatment: stillbirth category | Dirichlet | 6% (0.5%–21%) | 8% (2%–20%) |
 
    The California data group stillbirths and neonatal deaths in the stillbirth
-   category. The model uses a single timely-testing probability for both stages
-   in each simulation.
+   category. Within each simulation, both stages use the same probabilities for
+   pregnancy, timely testing, and CS after adequate treatment.
 
 4. In each year, randomly draw event counts using those probabilities: pregnancies,
    adequate treatment, timely testing among inadequately treated pregnancies,
@@ -143,22 +143,6 @@ For example, if a simulation draws a pregnancy probability of 15%, then 100
 maternal syphilis cases produce a random number of pregnancies with an expected
 count of 15. The count can differ from 15. Maternal syphilis case counts themselves
 are fixed by the surveillance inputs and the chosen rate scenario.
-
-Seeds make these random draws reproducible. The code resets the same parameter
-seed before drawing the corresponding parameter for early syphilis and late
-latent/unknown duration syphilis.
-Because pregnancy and treated-CS risk have identical fitted distributions for
-both stages, they also have identical sampled probabilities within a simulation.
-For example, a sampled pregnancy probability of 15% is used for both stages in
-that simulation. This is the dependence between stage draws: those shared
-parameters do not vary independently between stages.
-
-Other stage-specific distributions, such as adequate treatment, differ, so
-reusing their seed does not make their sampled probabilities equal. Event counts
-for the two stages still receive separate random draws. Per-simulation/year seeds
-control these outcome draws. Corresponding simulations also reuse parameter
-draws across scenario comparisons, with the fixed treatment and risk assumptions
-described below applied where relevant.
 
 Historical treatment samples probabilities from fitted beta distributions.
 Improved treatment sets adequate treatment for late latent/unknown duration
