@@ -119,6 +119,8 @@ and [Minnesota population projections](https://mn.gov/admin/demography/data-by-t
    latent/unknown duration syphilis (24–286 days). These ranges describe variation
    in diagnosis timing across cases.
 
+   ![Fitted distributions of pregnancy day at diagnosis for early and late latent/unknown duration syphilis.](results/figures/diagnosis_timing.png)
+
    The model assumes delivery at pregnancy day 300. It adds the days remaining
    until day 300 to the calendar day of diagnosis. If the result exceeds 365,
    the case counts in the following year; otherwise it counts in the diagnosis

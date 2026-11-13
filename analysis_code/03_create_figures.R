@@ -77,5 +77,30 @@ create_manuscript_figures <- function(results, inputs, settings) {
 
   ggsave("results/figures/figure_1.png", figure_1, width = 11, height = 6, dpi = 300, bg = "white")
   ggsave("results/figures/figure_2.png", figure_2, width = 10, height = 6, dpi = 300, bg = "white")
-  invisible(list(figure_1 = figure_1, figure_2 = figure_2))
+
+  stage_labels <- c(early = "Early syphilis", udls = "Late latent/unknown duration syphilis")
+  timing <- do.call(rbind, lapply(names(stage_labels), function(stage) {
+    data <- inputs$parameters$diagnosis_timing[[stage]]
+    # Convert the sampling probabilities on the equally spaced grid to density per day.
+    step <- diff(range(data$days_pregnant_at_diagnosis)) / (nrow(data) - 1)
+    data$density <- data$weight / (sum(data$weight) * step)
+    data$stage <- factor(stage_labels[[stage]], levels = unname(stage_labels))
+    data
+  }))
+  diagnosis_timing <- ggplot(timing, aes(days_pregnant_at_diagnosis, density,
+                                        color = stage, linetype = stage)) +
+    geom_line(linewidth = 1.1) +
+    scale_color_manual(values = c("#0072B2", "#B84C00")) +
+    scale_linetype_manual(values = c("solid", "longdash")) +
+    scale_x_continuous(breaks = seq(0, 300, by = 50)) +
+    scale_y_continuous(limits = c(0, NA), labels = function(x) sprintf("%.1f%%", 100 * x)) +
+    labs(title = "Pregnancy day at syphilis diagnosis",
+         x = "Days pregnant at diagnosis", y = "Probability density per day",
+         color = NULL, linetype = NULL) +
+    theme_minimal(base_size = 13) +
+    theme(legend.position = "top", legend.justification = "left",
+          panel.grid.minor = element_blank(), plot.title = element_text(face = "bold"))
+  ggsave("results/figures/diagnosis_timing.png", diagnosis_timing,
+         width = 8, height = 4, dpi = 180, bg = "white")
+  invisible(list(figure_1 = figure_1, figure_2 = figure_2, diagnosis_timing = diagnosis_timing))
 }
