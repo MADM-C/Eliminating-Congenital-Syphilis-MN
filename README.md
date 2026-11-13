@@ -14,7 +14,7 @@ are documented [below](#manuscript-reporting-notes).
 
 ## Run the analysis
 
-Use R 4.3.1 and run [`run_all.R`](run_all.R).
+We used R 4.3.1 for this analysis. See [`run_all.R`](run_all.R).
 
 ## Files and folders
 
@@ -51,10 +51,15 @@ late syphilis category. Early syphilis combines primary/secondary and early
 non-primary/non-secondary syphilis.
 
 The [American Community Survey (ACS)](https://www.census.gov/programs-surveys/acs/about/information-guide.html)
-is an ongoing U.S. Census Bureau survey. Its five-year estimates combine five
-years of survey data. For each year from 2018 to 2023, we summed the counts of
+is an ongoing U.S. Census Bureau survey. Its five-year estimates describe the
+full survey period. For each year from 2018 to 2023, we summed the estimates for
 Minnesota females ages 15–44 from ACS table B01001 (Sex by Age) for the five-year
-period ending in that year.
+period ending in that year. We kept these denominators to preserve the historical
+rates used in the original model fit.
+
+For 2024 and 2025, we used the Census Bureau's Vintage 2025 population estimates.
+They give a July 1 estimate for each year, so we could pair the annual case counts
+with a population estimate for that same year.
 
 For 2026–2030, we used the Census Bureau's July 1, 2025 population estimate of
 1,139,427 Minnesota females ages 15–44 as the starting point. For each future
