@@ -14,32 +14,7 @@ are documented [below](#manuscript-reporting-notes).
 
 ## Run the analysis
 
-The verified runtime is R 4.3.1. The simulation uses base R; figures use
-`ggplot2`, `ggrepel`, and `viridisLite`. Package versions are in `renv.lock`.
-To install the locked dependencies, run from this project folder:
-
-```r
-install.packages("renv", repos = "https://cloud.r-project.org")
-renv::restore(prompt = FALSE)
-```
-
-The entry point uses the restored project library when present, or your regular
-R library when the plotting packages are already installed. See the
-[renv restore](https://rstudio.github.io/renv/reference/restore.html) documentation.
-
-Run the full analysis:
-
-```sh
-Rscript run_all.R
-```
-
-This runs the figure scenarios, searches elimination thresholds, writes figures
-and tables, and builds `results/manuscript_results.html`. A full run takes several
-minutes; the console reports progress.
-
-For a run without the threshold search, use `Rscript run_all.R --skip-thresholds`.
-After a completed run, use `Rscript run_all.R --figures-only` to regenerate figures
-and the report from the local simulation cache.
+Use R 4.3.1 and run [`run_all.R`](run_all.R).
 
 ## Files and folders
 
@@ -47,6 +22,7 @@ and the report from the local simulation cache.
 |---|---|
 | `run_all.R` | Run the analysis |
 | `analysis_settings.R` | Years, simulation counts, seeds, scenarios, and national trend convention |
+| `renv.lock` | Package versions, including `ggplot2`, `ggrepel`, and `viridisLite` for figures |
 | `analysis_code/` | All model functions and scripts that run the analysis |
 | `data/` | Fitted distributions and public aggregate inputs |
 | `results/` | Generated figures, tables, and HTML report |
@@ -65,13 +41,27 @@ separate from simulation settings.
 |---|---|
 | `fitted_parameters.csv` | Parameters of fitted beta distributions for pregnancy, adequate treatment, treated-CS risk, and timely testing from Minnesota; parameters of fitted Dirichlet distributions for incomplete-treatment outcomes from California. |
 | `diagnosis_timing.csv` | Two fitted California diagnosis-timing densities, each with 512 grid points from pregnancy day 0 to 300 and sampling weights. These are density grids, not observed records. |
-| `minnesota_surveillance.csv` | Annual early, UDLS, and CS totals for 2018–2025: CDC AtlasPlus aggregates through 2023 and Minnesota surveillance totals for 2024–2025. |
-| `population_denominators.csv` | Female ages 15–44 denominators: ACS five-year B01001 estimates for 2018–2023, Census Vintage 2025 estimates for 2024–2025, and Minnesota projected growth for 2026–2030 anchored to Census 2025. |
+| `minnesota_surveillance.csv` | Annual totals for early syphilis, late latent/unknown duration syphilis, and CS for 2018–2025: CDC AtlasPlus aggregates through 2023 and Minnesota surveillance totals for 2024–2025. |
+| `population_denominators.csv` | Minnesota population estimates for females ages 15–44: ACS five-year estimates for 2018–2023, Census Bureau Vintage 2025 estimates for 2024–2025, and adjusted state projections for 2026–2030. |
 | `national_syphilis_trends.csv` | Public 2018 and 2023 state totals and populations for females ages 15–44 from CDC AtlasPlus, retrieved September 18, 2026. Six nonoverlapping age bands are summed; CDC suppression flags are honored. |
 
 Case counts are annual aggregates; rates are per 100,000 females ages 15–44.
-UDLS means CDC's unknown duration or late syphilis grouping. Early syphilis
-combines primary/secondary and early non-primary/non-secondary syphilis.
+Late latent/unknown duration syphilis corresponds to CDC's unknown duration or
+late syphilis category. Early syphilis combines primary/secondary and early
+non-primary/non-secondary syphilis.
+
+The [American Community Survey (ACS)](https://www.census.gov/programs-surveys/acs/about/information-guide.html)
+is an ongoing U.S. Census Bureau survey. Its five-year estimates combine five
+years of survey data. For each year from 2018 to 2023, we summed the counts of
+Minnesota females ages 15–44 from ACS table B01001 (Sex by Age) for the five-year
+period ending in that year.
+
+For 2026–2030, we used the Census Bureau's July 1, 2025 population estimate of
+1,139,427 Minnesota females ages 15–44 as the starting point. For each future
+year, we divided the Minnesota State Demographic Center's projection for that
+year by its projection for 2025, multiplied that ratio by the Census Bureau
+estimate, and rounded to the nearest whole person. This preserves the state's
+projected growth from 2025.
 
 In `fitted_parameters.csv`, beta distributions use `yes` and `no` as the event
 and complementary shape parameters. Dirichlet distributions use the categories
@@ -81,13 +71,13 @@ distributions directly; fitting records are not needed.
 
 Public source portals: [CDC AtlasPlus](https://www.cdc.gov/nchhstp/about/atlasplus.html),
 [ACS data](https://www.census.gov/programs-surveys/acs/data.html),
-[Census population estimates](https://www.census.gov/programs-surveys/popest.html),
+[Census Bureau Vintage 2025 population estimates](https://www.census.gov/data/tables/time-series/demo/popest/2020s-state-detail.html),
 and [Minnesota population projections](https://mn.gov/admin/demography/data-by-topic/population-data/our-projections/).
 
 ## How the model works
 
-1. Use observed maternal early and unknown-duration/late (UDLS) case counts
-   through 2025.
+1. Use observed maternal case counts for early and late latent/unknown duration
+   syphilis through 2025.
 2. Apply a constant annual rate change during 2026–2030, multiply by projected
    female populations, and round maternal case counts to integers.
 3. For each simulation, randomly draw uncertain pregnancy, treatment, testing,
@@ -122,7 +112,8 @@ count of 15. The count can differ from 15. Maternal syphilis case counts themsel
 are fixed by the surveillance inputs and the chosen rate scenario.
 
 Seeds make these random draws reproducible. The code resets the same parameter
-seed before drawing the corresponding parameter for early syphilis and UDLS.
+seed before drawing the corresponding parameter for early syphilis and late
+latent/unknown duration syphilis.
 Because pregnancy and treated-CS risk have identical fitted distributions for
 both stages, they also have identical sampled probabilities within a simulation.
 For example, a sampled pregnancy probability of 15% is used for both stages in
@@ -137,10 +128,10 @@ draws across scenario comparisons, with the fixed treatment and risk assumptions
 described below applied where relevant.
 
 Historical treatment samples probabilities from fitted beta distributions.
-Improved treatment fixes adequate UDLS treatment at 95% in projection years;
-early treatment uses its fitted beta distribution. Both scenarios use the fitted
-beta distributions in historical years. The sensitivity analysis fixes CS risk
-after adequate treatment at 3.5%.
+Improved treatment sets adequate treatment for late latent/unknown duration
+syphilis at 95% in projection years; early treatment uses its fitted beta
+distribution. Both scenarios use the fitted beta distributions in historical
+years. The sensitivity analysis fixes CS risk after adequate treatment at 3.5%.
 
 Elimination requires P(CS = 0) > 50% in 2030. The relaxed target requires
 P(CS ≤ 2) > 50%. The threshold search starts at zero and evaluates successive
@@ -158,8 +149,9 @@ relationship between those descriptions and the computed results:
 - The 2025 baseline rates round to 18 and 21 per 100,000.
   Some results-section sentences call these 2024 rates; the 2024 inputs give
   approximately 21 and 28.
-- Improved treatment fixes UDLS treatment at 95%; early treatment follows its
-  fitted beta distribution centered near 95%.
+- Improved treatment sets adequate treatment for late latent/unknown duration
+  syphilis at 95%; early treatment follows its fitted beta distribution centered
+  near 95%.
 - The relaxed target means two **or fewer** cases, rather than exactly two.
 - Under the fixed 3.5% risk sensitivity, the improved-treatment zero-case
   threshold is 36%, compared with 35% in the manuscript. At 35%, P(CS = 0) is
@@ -170,46 +162,50 @@ relationship between those descriptions and the computed results:
 | Treated-pregnancy CS risk | Treatment | Zero cases | At most two cases |
 |---|---|---:|---:|
 | Fitted beta distribution | Historical | 55% | 39% |
-| Fitted beta distribution | UDLS treatment at 95% | 40% | 20% |
+| Fitted beta distribution | Late latent/unknown duration treatment at 95% | 40% | 20% |
 | Fixed at 3.5% | Historical | 54% | 38% |
-| Fixed at 3.5% | UDLS treatment at 95% | 36% | 14% |
+| Fixed at 3.5% | Late latent/unknown duration treatment at 95% | 36% | 14% |
 
 Rounded summaries of the beta distributions are pregnancy 14% (95% interval
-13%–16%), adequate early treatment 95% (90%–98%), adequate UDLS treatment
-39% (33%–45%), and CS after adequate treatment 7% (2%–16%).
+13%–16%), adequate treatment for early syphilis 95% (90%–98%), adequate treatment
+for late latent/unknown duration syphilis 39% (33%–45%), and CS after adequate
+treatment 7% (2%–16%).
 Seven of eight observed annual CS counts fall inside the model's 95% intervals.
 The exception is 2019: 21 observed cases versus an interval of 5–18. Under
-historical treatment, UDLS accounts for a median of about 87% of CS cases in
-the flat-rate scenario, among simulations with CS.
+historical treatment, late latent/unknown duration syphilis accounts for a
+median of about 87% of CS cases in the flat-rate scenario, among simulations
+with CS.
 
 ## National rate changes, 2018–2023
 
 State rates use public counts and populations for females ages 15–44, summed
 across six nonoverlapping age bands. Each state's percentage change is
 100 × (2023 rate / 2018 rate − 1), using unrounded rates. States receive equal
-weight; DC is excluded. Overall combines early and UDLS before calculating
-changes. Quartiles use inclusive linear interpolation (R type 7).
+weight; DC is excluded. Overall combines early and late latent/unknown duration
+syphilis before calculating changes. Quartiles use inclusive linear
+interpolation (R type 7).
 
 | Category and convention | States | Median increase | 25th–75th percentile |
 |---|---:|---:|---:|
 | Overall acquired syphilis | 50 | 249% | 170%–372% |
 | Early syphilis | 50 | 170% | 112%–324% |
-| UDLS, artificial zero-baseline assignment | 50 | 385% | 252%–670% |
-| UDLS, excluding undefined changes | 48 | 369% | 250%–640% |
+| Late latent/unknown duration syphilis, artificial zero-baseline assignment | 50 | 385% | 252%–670% |
+| Late latent/unknown duration syphilis, excluding undefined changes | 48 | 369% | 250%–640% |
 
-Vermont and Wyoming have zero 2018 UDLS rates and positive 2023 rates, so their
-percentage changes are undefined. The primary summary assigns each an artificial
-100,000%, above every observed increase. This is a ranking convention, not an
-observed or estimated percentage; source counts and rates remain as reported.
-Any assignment above the largest observed increase gives the same median and
-quartiles. The middle UDLS changes round to 382% (West Virginia) and
-388% (Pennsylvania).
+Vermont and Wyoming have zero late latent/unknown duration syphilis rates in
+2018 and positive rates in 2023, so their percentage changes are undefined. The
+primary summary assigns each an artificial 100,000%, above every observed
+increase. This is a ranking convention, not an observed or estimated percentage;
+source counts and rates remain as reported. Any assignment above the largest
+observed increase gives the same median and quartiles. The middle changes for
+this category round to 382% (West Virginia) and 388% (Pennsylvania).
 
-The overall median rounds to approximately 250%. The 50-state UDLS median rounds
-to approximately 390%; the comparison excluding zero baselines rounds to 370%,
-as reported in the manuscript. Pooling state counts and populations instead gives
-increases of approximately 189% overall, 133% early, and 250% UDLS, a different
-statistic.
+The overall median rounds to approximately 250%. For late latent/unknown
+duration syphilis, the 50-state median rounds to approximately 390%; the
+comparison excluding zero baselines rounds to 370%, as reported in the
+manuscript. Pooling state counts and populations instead gives increases of
+approximately 189% overall, 133% for early syphilis, and 250% for late
+latent/unknown duration syphilis.
 
 ## Public surveillance context
 
