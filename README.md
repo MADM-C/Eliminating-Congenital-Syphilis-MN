@@ -187,34 +187,25 @@ with CS.
 
 ## National rate changes, 2018–2023
 
-State rates use public counts and populations for females ages 15–44, summed
-across six nonoverlapping age bands. Each state's percentage change is
-100 × (2023 rate / 2018 rate − 1), using unrounded rates. States receive equal
-weight; DC is excluded. Overall combines early and late latent/unknown duration
-syphilis before calculating changes. We used R’s default method to calculate
-quartiles.
+For each state, the denominator was the population of females ages 15–44 in
+2018 or 2023, summed across six five-year age groups (15–19 through 40–44).
+We used the Census Bureau population estimates supplied by [CDC AtlasPlus](https://gis.cdc.gov/grasp/nchhstpatlas/Content/docs/AtlasPlusGlossary.pdf).
+The state and year totals are in [`national_syphilis_trends.csv`](data/national_syphilis_trends.csv).
 
-| Category and convention | States | Median increase | 25th–75th percentile |
+Each state's percentage change is 100 × (2023 rate / 2018 rate − 1), using
+unrounded rates. States receive equal weight; DC is excluded. Overall combines
+early and late latent/unknown duration syphilis before calculating changes.
+We used R’s default method to calculate quartiles.
+
+| Category | States | Median increase | 25th–75th percentile |
 |---|---:|---:|---:|
 | Overall acquired syphilis | 50 | 249% | 170%–372% |
 | Early syphilis | 50 | 170% | 112%–324% |
-| Late latent/unknown duration syphilis, artificial zero-baseline assignment | 50 | 385% | 252%–670% |
-| Late latent/unknown duration syphilis, excluding undefined changes | 48 | 369% | 250%–640% |
+| Late latent/unknown duration syphilis | 50 | 385% | 252%–670% |
 
-Vermont and Wyoming have zero late latent/unknown duration syphilis rates in
-2018 and positive rates in 2023, so their percentage changes are undefined. The
-primary summary assigns each an artificial 100,000%, above every observed
-increase. This is a ranking convention, not an observed or estimated percentage;
-source counts and rates remain as reported. Any assignment above the largest
-observed increase gives the same median and quartiles. The middle changes for
-this category round to 382% (West Virginia) and 388% (Pennsylvania).
-
-The overall median rounds to approximately 250%. For late latent/unknown
-duration syphilis, the 50-state median rounds to approximately 390%; the
-comparison excluding zero baselines rounds to 370%, as reported in the
-manuscript. Pooling state counts and populations instead gives increases of
-approximately 189% overall, 133% for early syphilis, and 250% for late
-latent/unknown duration syphilis.
+For late latent/unknown duration syphilis, Vermont and Wyoming are ranked above
+the other states because their 2018 rates were zero and their 2023 rates were
+positive. Their percentage changes are undefined.
 
 ## Public surveillance context
 
