@@ -50,26 +50,15 @@ Late latent/unknown duration syphilis corresponds to CDC's unknown duration or
 late syphilis category. Early syphilis combines primary/secondary and early
 non-primary/non-secondary syphilis.
 
-The [American Community Survey (ACS)](https://www.census.gov/programs-surveys/acs/about/information-guide.html)
-is an ongoing U.S. Census Bureau survey. Its five-year estimates describe the
-full survey period. For each year from 2018 to 2023, we summed the estimates for
-Minnesota females ages 15–44 from ACS table B01001 (Sex by Age) for the five-year
-period ending in that year. We kept these denominators to preserve the historical
-rates used in the original model fit.
+We used American Community Survey (ACS) five-year estimates (table B01001,
+Sex by Age) for 2018–2023 and U.S. Census Bureau Vintage 2025 population
+estimates for 2024 and 2025.
 
-The ACS five-year estimates ending in 2024 were available, but the
-[five-year estimates ending in 2025](https://www.census.gov/programs-surveys/acs/news/data-releases/2025/release-schedule.html)
-had not been released when we updated the analysis. We used the Census Bureau's
-Vintage 2025 population estimates for both 2024 and 2025. This let us use the
-same source for both years and pair each year's case counts with its July 1
-population estimate.
-
-For 2026–2030, we used the Census Bureau's July 1, 2025 population estimate of
-1,139,427 Minnesota females ages 15–44 as the starting point. For each future
-year, we divided the Minnesota State Demographic Center's projection for that
-year by its projection for 2025, multiplied that ratio by the Census Bureau
-estimate, and rounded to the nearest whole person. This preserves the state's
-projected growth from 2025.
+For 2026–2030, we applied the Minnesota State Demographic Center's projected
+growth to the Census Bureau's 2025 estimate of 1,139,427 Minnesota females ages
+15–44. For each year, we multiplied that baseline by the ratio of the state's
+projection for that year to its projection for 2025, then rounded to the nearest
+whole person.
 
 In `fitted_parameters.csv`, beta distributions use `yes` and `no` as the event
 and complementary shape parameters. Dirichlet distributions use the categories
