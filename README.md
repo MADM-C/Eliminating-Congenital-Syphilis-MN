@@ -191,8 +191,8 @@ State rates use public counts and populations for females ages 15–44, summed
 across six nonoverlapping age bands. Each state's percentage change is
 100 × (2023 rate / 2018 rate − 1), using unrounded rates. States receive equal
 weight; DC is excluded. Overall combines early and late latent/unknown duration
-syphilis before calculating changes. Quartiles use inclusive linear
-interpolation (R type 7).
+syphilis before calculating changes. We used R’s default method to calculate
+quartiles.
 
 | Category and convention | States | Median increase | 25th–75th percentile |
 |---|---:|---:|---:|
