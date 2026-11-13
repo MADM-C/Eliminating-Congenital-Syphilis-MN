@@ -19,6 +19,15 @@ settings <- list(
 # above every observed increase, so they occupy the top two ranks.
 national_trend_settings <- list(zero_baseline_percent_change = 100000)
 
+format_percent <- function(probability) {
+  paste0(format(100 * probability, trim = TRUE, scientific = FALSE), "%")
+}
+
+treatment_labels <- function(settings) {
+  c(historical = "Historic Treatment",
+    improved = paste(format_percent(settings$improved_udls_treatment), "UDLS Treatment"))
+}
+
 # Presentation labels intentionally match the manuscript figures. The actual
 # historic decline in the '-40%' group is 39%; the improved decline is 40%.
 scenarios <- data.frame(
@@ -26,7 +35,7 @@ scenarios <- data.frame(
          "historic_decrease_39", "historic_decrease_55",
          "improved_increase_20", "improved_flat", "improved_decrease_20",
          "improved_decrease_40", "improved_decrease_55"),
-  treatment = rep(c("Historic Treatment", "95% UDLS Treatment"), each = 5),
+  treatment = rep(unname(treatment_labels(settings)), each = 5),
   annual_change = c(0.20, 0, -0.20, -0.39, -0.55,
                     0.20, 0, -0.20, -0.40, -0.55),
   display_label = rep(c("+20% Annual", "0% Annual", "-20% Annual",

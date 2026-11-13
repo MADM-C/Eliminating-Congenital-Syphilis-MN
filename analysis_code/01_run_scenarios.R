@@ -6,12 +6,13 @@ run_scenarios <- function(inputs, settings, scenarios) {
     settings$n_simulations, settings$parameter_seeds, settings$case_seed_multiplier)
 
   simulations <- summaries <- list()
+  improved_label <- treatment_labels(settings)[["improved"]]
   for (row in seq_len(nrow(scenarios))) {
     scenario <- scenarios[row, ]
     message("Running ", scenario$id)
     projection <- project_syphilis_cases(inputs$surveillance, inputs$population,
       settings$historical_years, settings$projection_years, scenario$annual_change)
-    treatment <- if (scenario$treatment == "95% UDLS Treatment") {
+    treatment <- if (scenario$treatment == improved_label) {
       settings$improved_udls_treatment
     } else NULL
     simulation <- simulate_cs_cases(projection, inputs$parameters,

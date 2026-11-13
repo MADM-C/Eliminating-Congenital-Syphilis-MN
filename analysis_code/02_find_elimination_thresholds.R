@@ -12,10 +12,11 @@ find_elimination_thresholds <- function(inputs, settings, main_history) {
 
   sweep <- thresholds <- list()
   row_number <- threshold_number <- 0L
+  labels <- treatment_labels(settings)
   for (risk in names(histories)) {
     fixed_risk <- if (risk == "main") NULL else settings$sensitivity_treated_cs_risk
-    for (treatment in c("Historic Treatment", "95% UDLS Treatment")) {
-      udls_treatment <- if (treatment == "Historic Treatment") NULL else settings$improved_udls_treatment
+    for (treatment in labels) {
+      udls_treatment <- if (treatment == labels[["improved"]]) settings$improved_udls_treatment else NULL
       found <- c(zero_cases = FALSE, at_most_two_cases = FALSE)
       message("Searching thresholds: ", risk, "; ", treatment)
       for (decline in settings$threshold_declines_percent) {

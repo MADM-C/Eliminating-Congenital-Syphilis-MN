@@ -26,7 +26,7 @@ summarize_parameters <- function(parameters) {
   do.call(rbind, rows)
 }
 
-summarize_udls_share <- function(simulation, final_year = 2030L) {
+summarize_udls_share <- function(simulation, final_year = max(simulation$years)) {
   column <- match(final_year, simulation$years)
   stopifnot(!is.na(column))
   total <- simulation$cs_cases[, column]

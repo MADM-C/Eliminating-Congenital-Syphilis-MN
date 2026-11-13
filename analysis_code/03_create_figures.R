@@ -1,5 +1,7 @@
 create_manuscript_figures <- function(results, inputs, settings) {
   library(ggplot2)
+  first_year <- min(settings$historical_years)
+  final_year <- max(settings$projection_years)
   rate_levels <- unique(results$scenarios$display_label)
   treatment_levels <- unique(results$scenarios$treatment)
   rate_colors <- c("+20% Annual" = "#D55E00",
@@ -13,7 +15,7 @@ create_manuscript_figures <- function(results, inputs, settings) {
   projected$rate_scenario <- factor(projected$display_label, levels = rate_levels)
   projected$treatment_scenario <- factor(projected$treatment, levels = treatment_levels)
   line_projection <- projected[projected$treatment == "Historic Treatment", ]
-  labels <- line_projection[line_projection$year == max(settings$projection_years), ]
+  labels <- line_projection[line_projection$year == final_year, ]
   labels <- labels[!duplicated(labels$cases), ]
   interval_key <- function(data, params, size) {
     grid::segmentsGrob(x0 = c(0.5, 0.3, 0.3), x1 = c(0.5, 0.7, 0.7),
@@ -47,14 +49,14 @@ create_manuscript_figures <- function(results, inputs, settings) {
     scale_alpha_manual(values = c("95% interval for model predictions" = 0.8)) +
     guides(linetype = guide_legend(order = 1), shape = guide_legend(order = 1),
            alpha = guide_legend(order = 2), color = guide_legend(order = 3)) +
-    scale_x_continuous(breaks = seq(2018, 2030, by = 2)) +
-    coord_cartesian(xlim = c(2018, 2031.5)) +
+    scale_x_continuous(breaks = unique(c(seq(first_year, final_year, by = 2), final_year))) +
+    coord_cartesian(xlim = c(first_year, final_year + 1.5)) +
     scale_y_continuous(breaks = seq(0, max(c(projected$cases, fitted$upper_95)) + 5, by = 10)) +
     theme_classic(base_size = 14) +
     theme(legend.position = "right", legend.box.just = "left",
           legend.spacing.y = grid::unit(0.1, "cm"))
 
-  bars <- projected[projected$year == max(settings$projection_years), ]
+  bars <- projected[projected$year == final_year, ]
   # The manuscript displays one rounded rate annotation per pair of bars.
   # Average the underlying rates when actual declines differ by treatment.
   format_rate <- function(rate) ifelse(rate < 1, sprintf("%.1f", rate), sprintf("%.0f", rate))
@@ -69,7 +71,7 @@ create_manuscript_figures <- function(results, inputs, settings) {
       position = position_dodge(width = 0.8), width = 0.2, color = "black") +
     geom_text(aes(y = upper_95, label = round(cases, 1)), position = position_dodge(width = 0.8),
       vjust = -0.5, size = 4.5, fontface = "bold") +
-    labs(x = NULL, y = "Median CS Cases (2030)", fill = NULL) +
+    labs(x = NULL, y = sprintf("Median CS Cases (%d)", final_year), fill = NULL) +
     scale_x_discrete(labels = bar_labels) +
     scale_fill_manual(values = setNames(viridisLite::viridis(2, begin = 0.3, end = 0.8), treatment_levels)) +
     scale_y_continuous(limits = c(0, max(bars$upper_95) * 1.15)) +
