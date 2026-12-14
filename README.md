@@ -1,16 +1,20 @@
-# Minnesota congenital syphilis model
+# Eliminating Congenital Syphilis: Scenario Modeling in Minnesota
 
-This is the code repository for the Minnesota congenital syphilis
-manuscript. It contains the model, analysis settings, fitted parameters, public
-aggregate inputs, and code to generate the figures and supporting results.
-The analysis uses 2,000 simulations, historical years 2018–2025, and projections
-for 2026–2030.
+This is the code repository for a manuscript on eliminating congenital syphilis in Minnesota by 2030. It contains the model, analysis settings, fitted parameters, public aggregate inputs, and code to generate the figures and supporting results. The analysis uses 2,000 simulations, historical years 2018–2025, and projections for 2026–2030.
 
 Numerical values in the manuscript are rounded where appropriate for ease of
 reporting and simpler presentation. This README uses whole numbers where
 appropriate and one decimal place where needed. The code and CSV tables retain
 the underlying values used or produced by the analysis. Reporting conventions
 are documented [below](#manuscript-reporting-notes).
+
+## Background
+Syphilis is a bacterial sexually transmitted infection (STI) that has both early manifestations—primary, secondary, and early non-primary non-secondary—and later stages such as unknown duration or late latent syphilis (which we refer to as latent syphilis). While syphilis is treatable with penicillin, untreated infections 
+during pregnancy can be transmitted to infants, leading to congenital syphilis (CS). Congenital syphilis is associated with devastating consequences, including stillbirth, neonatal death, skeletal deformities, and lifelong neurological impairment.
+
+In recent years, both syphilis and congenital syphilis rates have risen dramatically across the United States, and Minnesota has not been exempt from these trends. In particular, early and latent syphilis rates among women of childbearing age (15–44) have shown steep increases in the Midwest, creating serious public health
+challenges. The objective of this project was to use decision analytic modeling to project congenital syphilis cases in Minnesota through 2030 under different epidemiological scenarios. By doing so, we sought to evaluate the relative impact of interventions aimed at reducing community syphilis rates versus improving treatment
+adequacy among pregnant women and to identify the conditions under which congenital syphilis elimination might be possible.
 
 ## Run the analysis
 
